@@ -170,7 +170,7 @@ assets/                official logos
 
 - `contract_test.py` is green: `12 项，0 FAIL，0 SKIP，3 N/A`. The three N/A lines are the internal-only modules (`facts.py`, `facts_check.py`, `portability_probe.py`), declared **out of contract scope** in `HOST_CONTRACT.md §十` — they are not optional dependencies and the result is no longer a “skip”. A missing core file is still a FAIL.
 - `check --strict` in this repo is `1/12` red: `A10` is `DENY` by design (the shipped ledger entries do not satisfy L2's same-day rule). `A13` seeds its baseline on first run and then passes. In an existing working tree that already has an A13 baseline, editing a core file without a same-day approval entry turns `A13` red by design.
-- `bumao_core/gate_count.py` and `bumao_core/test_equivalence.py` require the `<HX>/kernel/bumao_core` layout with all three editions checked out as siblings. Outside that layout they print `需要三端同级检出` and exit `2` — not PASS, not FAIL, so a single-repo clone cannot report a false green or a misleading red.
+- `bumao_core/gate_count.py` and `bumao_core/test_equivalence.py` require the `<ROOT>/kernel/bumao_core` layout with all three editions checked out as siblings. Outside that layout they print `需要三端同级检出` and exit `2` — not PASS, not FAIL, so a single-repo clone cannot report a false green or a misleading red.
 - `python examples/minimal_host.py` runs a real check without any edition. Its `check` exit code is `1` because the sample ships no approval ledger, so `A10` is `DENY` by design; the script prints this explicitly.
 - `bumao_core/jiancha/` is the in-flight supervision runtime included as of 0.2.1, with a loader since 0.2.2. It stays off unless `BUMO_JIANCHA_MODE` is `shadow` or `enforce`; `engine.py` does not import it. `personal_adapter.py` and `gate_check.py` assume the host directory layout.
 
@@ -341,7 +341,7 @@ assets/                官方徽标
 
 - `contract_test.py` 为绿：`12 项，0 FAIL，0 SKIP，3 N/A`。三条 N/A 是仅供内部使用的模块（`facts.py`、`facts_check.py`、`portability_probe.py`），在 `HOST_CONTRACT.md §十` 中声明为**契约范围之外**——它们不是可选依赖，结果也不再是「跳过」。核心文件缺失仍然算 FAIL。
 - 本仓的 `check --strict` 是 `1/12` 红：`A10` 按设计为 `DENY`（随包台账条目不满足 L2 的当日规则）。`A13` 首次运行播种基线，之后通过。在已存在 A13 基线的工作树里，改动核心文件而当日没有审批条目，`A13` 按设计转红。
-- `bumao_core/gate_count.py` 与 `bumao_core/test_equivalence.py` 需要 `<HX>/kernel/bumao_core` 布局、且三端同级检出。不在该布局下时它们打印 `需要三端同级检出` 并以 `2` 退出——既不是 PASS 也不是 FAIL，所以单仓克隆不会报出假绿或误导性的红。
+- `bumao_core/gate_count.py` 与 `bumao_core/test_equivalence.py` 需要 `<ROOT>/kernel/bumao_core` 布局、且三端同级检出。不在该布局下时它们打印 `需要三端同级检出` 并以 `2` 退出——既不是 PASS 也不是 FAIL，所以单仓克隆不会报出假绿或误导性的红。
 - `python examples/minimal_host.py` 在没有任何端的情况下跑一次真实检查。它的 `check` 退出码是 `1`，因为样例不随附审批台账，`A10` 按设计为 `DENY`；脚本会显式打印这一点。
 - `bumao_core/jiancha/` 是 0.2.1 起随包提供的执行中监管运行时，0.2.2 起带装载器。除非 `BUMO_JIANCHA_MODE` 是 `shadow` 或 `enforce`，否则保持关闭；`engine.py` 不导入它。`personal_adapter.py` 与 `gate_check.py` 依赖宿主目录布局。
 
