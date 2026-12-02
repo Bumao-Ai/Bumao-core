@@ -78,11 +78,11 @@ Both loading styles work on the same file: `pip install -e .` + `from bumao_core
 | Item | Value | Source |
 |---|---|---|
 | Commits at `v0.3.0` | 33 | `git rev-list --count v0.3.0` |
-| Last commit | 2026-11-09 | `git log -1 --date=short` |
+| Last commit | 2026-12-02 | `git log -1 --date=short` |
 | Check items | 13 gate templates | `bumao_core/bumao_core_gates.py` (`make_*_gate`) |
 | Shipped tests | `test_check_rc.py` · `test_build_parser.py` · `test_a10_policy.py` (7/7) · `test_gate_registry.py` | `python bumao_core/<test>.py` |
 | Defect ledger | not kept in this repo | — |
-| Releases | 19 tags, `v0.1` → `v0.3.0`, all 2026-11 | `git tag` |
+| Releases | 20 tags, `v0.1` → `v0.12`, 2026-11-08 → 2026-11-08 | `git tag` |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | — |
 
 ## 中文
@@ -266,7 +266,7 @@ python -c "from bumao_core import engine; print(engine.build_parser().prog)"
 | 项 | 实测值 | 取值来源 |
 |---|---|---|
 | `v0.3.0` 处的提交数 | 33 | `git rev-list --count v0.3.0` |
-| 最近提交 | 2026-11-09 | `git log -1 --date=short` |
+| 最近提交 | 2026-12-02 | `git log -1 --date=short` |
 | 检查项 | 13 个闸门模板 | `bumao_core/bumao_core_gates.py`（`make_*_gate`） |
 | 随包测试 | `test_check_rc.py` · `test_build_parser.py` · `test_a10_policy.py`（7/7） · `test_gate_registry.py` | `python bumao_core/<test>.py` |
 | 缺陷台账 | 本仓不设 | — |
